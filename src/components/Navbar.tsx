@@ -2,47 +2,48 @@
 
 import Link from "next/link";
 import { useAuth } from "@/context/AuthContext";
+import { Button, buttonVariants } from "@/components/ui/button";
+import { LogOut, LayoutDashboard, UserCircle } from "lucide-react";
 
 export default function Navbar() {
   const { user, logout, loading } = useAuth();
 
   return (
-    <nav className="bg-white border-b border-gray-200">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between h-16">
-          <div className="flex items-center">
-            <Link href="/" className="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-indigo-600">
+    <nav className="border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 sticky top-0 z-50 w-full">
+      <div className="container flex h-16 items-center flex-1 max-w-7xl mx-auto px-4 md:px-8">
+        <div className="flex w-full items-center justify-between">
+          <Link href="/" className="flex items-center space-x-2">
+            <span className="font-bold text-xl tracking-tight bg-gradient-to-r from-indigo-500 to-purple-500 bg-clip-text text-transparent">
               TaskFlow
-            </Link>
-          </div>
+            </span>
+          </Link>
           <div className="flex items-center space-x-4">
             {!loading && (
               <>
                 {user ? (
-                  <>
-                    <span className="text-sm text-gray-700">Hello, {user.username}</span>
-                    <Link href="/dashboard" className="text-sm font-medium text-gray-700 hover:text-blue-600 transition-colors">
+                  <div className="flex items-center gap-4">
+                    <span className="hidden md:flex items-center text-sm font-medium text-muted-foreground">
+                      <UserCircle className="w-5 h-5 mr-2" />
+                      {user.username}
+                    </span>
+                    <Link href="/dashboard" className={buttonVariants({ variant: "ghost", size: "sm" }) + " flex items-center"}>
+                      <LayoutDashboard className="w-4 h-4 mr-2" />
                       Dashboard
                     </Link>
-                    <button
-                      onClick={logout}
-                      className="text-sm font-medium text-red-600 hover:text-red-700 transition-colors"
-                    >
+                    <Button variant="outline" size="sm" onClick={logout} className="border-red-900/50 hover:bg-red-900/20 hover:text-red-400">
+                      <LogOut className="w-4 h-4 mr-2" />
                       Logout
-                    </button>
-                  </>
+                    </Button>
+                  </div>
                 ) : (
-                  <>
-                    <Link href="/login" className="text-sm font-medium text-gray-700 hover:text-blue-600 transition-colors">
+                  <div className="flex items-center gap-4">
+                    <Link href="/login" className={buttonVariants({ variant: "ghost", size: "sm" })}>
                       Login
                     </Link>
-                    <Link
-                      href="/register"
-                      className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 shadow-sm transition-all"
-                    >
-                      Sign up
+                    <Link href="/register" className={buttonVariants({ size: "sm" }) + " bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white shadow-md border-0"}>
+                      Sign Up
                     </Link>
-                  </>
+                  </div>
                 )}
               </>
             )}
